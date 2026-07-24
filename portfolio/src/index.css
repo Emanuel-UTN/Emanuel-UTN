@@ -1,10 +1,13 @@
 @import "tailwindcss";
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@variant dark (&:where(.dark, .dark *));
 
-/* Opcional: Un pequeño ajuste para un scroll suave en toda la página */
-html {
-  scroll-behavior: smooth;
+@layer base {
+  body {
+    @apply bg-white text-gray-900 transition-colors duration-300;
+  }
+
+  .dark body {
+    @apply bg-gray-900 text-gray-100;
+  }
 }

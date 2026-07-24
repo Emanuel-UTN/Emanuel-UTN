@@ -1,0 +1,12 @@
+{
+  "navbar": {
+    "projects": "Proyectos",
+    "aboutMe": "Sobre mí"
+  },
+  "hero": {
+    "greeting": "Hola, mi nombre es",
+    "subtitle": "Desarrollador Full-Stack",
+    "description": "Soy estudiante de último año de Ingeniería en Sistemas de Información, apasionado por el desarrollo de software y la creación de sistemas.",
+    "projectsBtn": "Ver mis proyectos"
+  }
+}
