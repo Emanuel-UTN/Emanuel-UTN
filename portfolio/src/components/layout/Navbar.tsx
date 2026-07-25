@@ -1,13 +1,27 @@
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../hooks/useTheme';
+import { useScrollSpy } from '../../hooks/useScrollSpy';
 
 export const Navbar = () => {
   const { t, i18n } = useTranslation();
   const { theme, toggleTheme } = useTheme();
 
+  const activeSection = useScrollSpy(['proyectos', 'sobre-mi']);
+
   const toggleLanguage = () => {
     const nextLang = i18n.language === 'es' ? 'en' : 'es';
     i18n.changeLanguage(nextLang);
+  };
+
+  const getLinkClasses = (sectionId: string) => {
+    const baseClasses = "font-medium transition-colors duration-300";
+    const isActive = activeSection === sectionId;
+    
+    return `${baseClasses} ${
+      isActive 
+        ? "text-blue-600 dark:text-blue-400" // Iluminado
+        : "text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400" // Normal
+    }`;
   };
 
   return (
@@ -24,10 +38,10 @@ export const Navbar = () => {
 
           {/* Enlaces de navegación (Ocultos en móviles muy pequeños, visibles en tablets/desktop) */}
           <div className="hidden sm:flex space-x-8">
-            <a href="#proyectos" className="text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 font-medium transition-colors">
+            <a href="#proyectos" className={getLinkClasses('proyectos')}>
               {t('navbar.projects')}
             </a>
-            <a href="#sobre-mi" className="text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 font-medium transition-colors">
+            <a href="#sobre-mi" className={getLinkClasses('sobre-mi')}>
               {t('navbar.aboutMe')}
             </a>
           </div>

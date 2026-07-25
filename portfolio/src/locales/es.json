@@ -8,5 +8,38 @@
     "subtitle": "Desarrollador Full-Stack",
     "description": "Soy estudiante de último año de Ingeniería en Sistemas de Información, apasionado por el desarrollo de software y la creación de sistemas.",
     "projectsBtn": "Ver mis proyectos"
+  },
+  "projects": {
+    "sectionTitle": "Proyectos Destacados",
+    "viewMore": "Ver más detalles",
+    "close": "cerrar",
+    "items": {
+      "emission-tracker": {
+        "title": "Sistema de telemetría y análisis de emisiones de IA",
+        "shortDescription": "Herramienta en Python que mide el consumo energético y las emisiones de CO₂ generadas por la ejecución de código generado con inteligencia artificial.",
+        "longDescription": [
+          "/b Idea Principal:",
+          "Concientizar sobre el impacto ambiental del software midiendo métricas reales de consumo.",
+          "/b Aspectos de arquitectura:",
+          "- Medición de emisiones desacoplada del flujo principal",
+          "- Registro estructurado de métricas en archivo",
+          "- Interacción por consola con flujo controlado",
+          "- Cálculo de impacto ambiental y compensación",
+          "- Exportación de resultados a CSV"
+        ]
+      },
+      "greenhouse-control-system": {
+        "title": "Sistema para control de temperatura en invernadero",
+        "shortDescription": "Simulación de un sistema automático para el control de un invernadero utilizando un microcontrolador ESP32, gestionado desde un teléfono móvil mediante un bot de Telegram.",
+        "longDescription": [
+          "/b Idea Principal:",
+          "Explorar conceptos de automatización y control de hardware.",
+          "/b Aspectos de arquitectura:",
+          "- Sistema embebido con lógica de control propia",
+          "- Separación entre sensores, procesamiento y salida",
+          "- Simulación completa del circuito en entorno virtual"
+        ]
+      }
+    }
   }
 }

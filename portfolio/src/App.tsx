@@ -1,5 +1,6 @@
 import { Navbar } from './components/layout/Navbar';
 import { Hero } from './features/Hero/Hero';
+import { Projects } from './features/Projects/Projects';
 
 function App() {
   return (
@@ -9,6 +10,7 @@ function App() {
       
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <Hero />
+        <Projects />
       </div>
 
     </main>
