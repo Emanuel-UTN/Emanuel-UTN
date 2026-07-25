@@ -6,7 +6,7 @@ export const Navbar = () => {
   const { t, i18n } = useTranslation();
   const { theme, toggleTheme } = useTheme();
 
-  const activeSection = useScrollSpy(['proyectos', 'sobre-mi']);
+  const activeSection = useScrollSpy(['proyectos', 'sobre-mi', 'contacto']);
 
   const toggleLanguage = () => {
     const nextLang = i18n.language === 'es' ? 'en' : 'es';
@@ -43,6 +43,9 @@ export const Navbar = () => {
             </a>
             <a href="#sobre-mi" className={getLinkClasses('sobre-mi')}>
               {t('navbar.aboutMe')}
+            </a>
+            <a href="#contacto" className={getLinkClasses('contacto')}>
+              {t('navbar.contact')}
             </a>
           </div>
 

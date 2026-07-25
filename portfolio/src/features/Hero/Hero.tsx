@@ -12,7 +12,7 @@ export const Hero = () => {
             
             {/* Nombre: Efecto de degradado para que destaque */}
             <h1 className="text-5xl md:text-7xl font-extrabold text-gradient tracking-tight mb-4 pb-2">
-                [Emanuel Scrosati]
+                {"{Emanuel Scrosati}"}
             </h1>
             
             {/* Subtítulo: Mayor contraste para legibilidad */}

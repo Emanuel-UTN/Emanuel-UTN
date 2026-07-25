@@ -2,6 +2,8 @@ import { Navbar } from './components/layout/Navbar';
 import { About } from './features/About/About';
 import { Hero } from './features/Hero/Hero';
 import { Projects } from './features/Projects/Projects';
+import { Contact } from './features/Contact/Contact';
+import { Footer } from './components/layout/Footer';
 
 function App() {
   return (
@@ -13,7 +15,10 @@ function App() {
         <Hero />
         <Projects />
         <About />
+        <Contact />
       </div>
+
+      <Footer />
 
     </main>
   )

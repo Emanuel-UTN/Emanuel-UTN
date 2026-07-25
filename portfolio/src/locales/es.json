@@ -1,7 +1,8 @@
 {
   "navbar": {
     "projects": "Proyectos",
-    "aboutMe": "Sobre mí"
+    "aboutMe": "Sobre mí",
+    "contact": "Contacto"
   },
   "hero": {
     "greeting": "Hola, mi nombre es",
@@ -54,5 +55,19 @@
         ]
       }
     }
+  },
+  "contact": {
+    "sectionTitle": "Contacto",
+    "subtitle": "¿Tienes alguna propuesta o duda? Envíame un mensaje y me pondré en contacto contigo lo antes posible.",
+    "name": "Nombre",
+    "namePlaceholder": "Tu Nombre",
+    "emailPlaceholder": "tu@email.com",
+    "message": "Mensaje",
+    "messagePlaceholder": "Escribe tu mensaje aquí...",
+    "submitBtn": "Enviar Mensaje"
+  },
+  "footer": {
+    "rights": "Todos los derechos reservados.",
+    "builtWith": "Construido con Vite, React y Tailwind CSS."
   }
 }
