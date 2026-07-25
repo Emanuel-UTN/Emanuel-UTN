@@ -9,6 +9,19 @@
     "description": "I am a final year Systems Engineering student, passionate on software development and systems creations.",
     "projectsBtn": "View my projects"
   },
+  "about": {
+    "sectionTitle": "About Me",
+    "bio": [
+      "Soy estudiante de Ingeniería en Sistemas radicado en Córdoba, Argentina. Me apasiona resolver problemas complejos a través del código y diseñar arquitecturas que sean tanto eficientes como escalables.",
+      "Mi enfoque principal está en el desarrollo de software y la ingeniería de sistemas, buscando siempre comprender el panorama completo de un proyecto: desde la lógica estructurada en el backend hasta la experiencia del usuario en el frontend.",
+      "Actualmente estoy en la búsqueda de una pasantía donde pueda aportar valor, enfrentar nuevos desafíos técnicos y dar el siguiente paso para conseguir mi título universitario."
+    ],
+    "languagesTitle": "Languages",
+    "languages": [
+      "Spanish", "English", "Italian"
+    ],
+    "downloadCv": "Download CV"
+  },
   "projects": {
     "sectionTitle": "Featured Projects",
     "viewMore": "View more details",
