@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { SiGithub, SiGmail } from 'react-icons/si';
+import { SiGithub, SiGmail, SiWhatsapp } from 'react-icons/si';
 import { FaLinkedinIn } from 'react-icons/fa';
 
 export const Footer = () => {
@@ -36,11 +36,20 @@ export const Footer = () => {
             <FaLinkedinIn className="w-6 h-6" />
           </a>
           <a 
-            href="mailto:tu-correo@gmail.com" 
+            href="mailto:emanuelscrosati@gmail.com" 
             className="text-gray-500 hover:text-red-500 dark:text-gray-400 dark:hover:text-red-400 transition-colors"
             aria-label="Email"
           >
             <SiGmail className="w-6 h-6" />
+          </a>
+          <a 
+            href="https://wa.me/543541642528?text=Hola%20Emanuel,%20vi%20tu%20portfolio%20y%20me%20gustaría%20contactarte." 
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-gray-500 hover:text-green-500 dark:text-gray-400 dark:hover:text-green-400 transition-colors"
+            aria-label="WhatsApp"
+          >
+            <SiWhatsapp className="w-6 h-6" />
           </a>
         </div>
 
