@@ -4,6 +4,7 @@ import { Hero } from './features/Hero/Hero';
 import { Projects } from './features/Projects/Projects';
 import { Contact } from './features/Contact/Contact';
 import { Footer } from './components/layout/Footer';
+import { Analytics } from '@vercel/analytics/react';
 
 function App() {
   return (
@@ -19,6 +20,7 @@ function App() {
       </div>
 
       <Footer />
+      <Analytics />
 
     </main>
   )
