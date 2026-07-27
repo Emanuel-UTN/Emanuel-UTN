@@ -3,7 +3,8 @@ import { type ReactNode } from "react";
 import { 
   SiHtml5, SiCss, SiJavascript, SiTypescript, 
   SiCplusplus, SiSharp, SiPython, SiReact, 
-  SiVite, SiSpring, SiDjango, SiNodedotjs, SiExpress
+  SiVite, SiSpring, SiDjango, SiNodedotjs, SiExpress,
+  SiUnity
 } from "react-icons/si";
 import { FaJava, FaDatabase } from "react-icons/fa";
 
@@ -93,6 +94,12 @@ export const techDictionary: Record<string, TechConfig> = {
     name: "Express.js",
     colorClass: "bg-gray-100 text-gray-800 dark:bg-gray-800 dark:text-gray-200 border-gray-300 dark:border-gray-600",
     icon: <SiExpress />
+  },
+  // === GAME ENGINES / HERRAMIENTAS ===
+  Unity: {
+    name: "Unity",
+    colorClass: "bg-slate-50 text-slate-700 dark:bg-slate-900/30 dark:text-slate-400 border-slate-200 dark:border-slate-800",
+    icon: <SiUnity />
   }
 };
 

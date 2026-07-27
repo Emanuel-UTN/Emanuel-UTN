@@ -13,8 +13,9 @@
   "about": {
     "sectionTitle": "Sobre Mí",
     "bio": [
-      "Soy estudiante de Ingeniería en Sistemas radicado en Córdoba, Argentina. Me apasiona resolver problemas complejos a través del código y diseñar arquitecturas que sean tanto eficientes como escalables.",
-      "Mi enfoque principal está en el desarrollo de software y la ingeniería de sistemas, buscando siempre comprender el panorama completo de un proyecto: desde la lógica estructurada en el backend hasta la experiencia del usuario en el frontend.",
+      "Soy estudiante de último año de Ingeniería en Sistemas de Información radicado en Córdoba, Argentina.",
+      "Me apasiona profundamente resolver problemas complejos a través del código. Esta motivación me llevó a participar en el ICPC (International Collegiate Programming Contest), alcanzando el puesto 103 en las finales de la región South America South, lo que fortaleció mi pensamiento algorítmico y mi capacidad para trabajar en equipo bajo presión.",
+      "Mi enfoque abarca el ciclo de vida completo del desarrollo de software: desde el diseño de arquitecturas escalables aplicando metodologías como TDD y principios SOLID/GRASP, hasta la implementación de microservicios REST, algoritmos de grafos en Unity y automatizaciones IoT.",
       "Actualmente estoy en la búsqueda de una pasantía donde pueda aportar valor, enfrentar nuevos desafíos técnicos y dar el siguiente paso para conseguir mi título universitario."
     ],
     "languagesTitle": "Idiomas",
@@ -27,7 +28,79 @@
     "sectionTitle": "Proyectos Destacados",
     "viewMore": "Ver más detalles",
     "close": "cerrar",
+    "imagesTitle": "Galería del Proyecto",
+    "viewGithub": "Ver Repositorio",
+    "viewDemo": "Ver Proyecto",
     "items": {
+      "animes": {
+        "title": "Gestor Personal de Animes",
+        "shortDescription": "Aplicación de escritorio con React y Express para gestionar listas de animes, destacando por su motor de búsqueda automatizada de enlaces en plataformas de streaming.",
+        "longDescription": [
+          "Este proyecto personal nació de la necesidad de llevar un registro organizado de animes vistos y por ver, eliminando la tediosa búsqueda manual de enlaces en diferentes páginas web.",
+          "/b ¿Qué hace el proyecto?",
+          "- Búsqueda automatizada: Al ingresar el nombre de un anime, el backend realiza una búsqueda en plataformas conocidas (como AnimeFLV y AnimeJL) y extrae automáticamente los enlaces directos a temporadas, películas u OVAs.",
+          "- Gestión de estados: Organiza los animes en pestañas interactivas ('Por Ver', 'Vistos', 'Animes'), integrando un sistema de búsqueda y filtrado avanzado.",
+          "- Alta personalización: El sistema permite crear, editar o eliminar etiquetas (tags), modificar la escala de calificaciones de forma dinámica, agregar nuevas páginas web de origen de forma manual y alternar entre Modo Claro y Oscuro.",
+          "/b Arquitectura y Tecnologías",
+          "El sistema está desacoplado en dos repositorios independientes, comunicándose a través de una API REST:",
+          "- Backend: Desarrollado en Node.js con Express, encargado de la lógica de negocio, procesamiento de datos y la búsqueda en sitios externos.",
+          "- Frontend: Construido con React y Vite, utilizando JavaScript puro para crear una interfaz gráfica rápida, altamente estética y fácil de usar."
+        ]
+      },
+      "sports-complex": {
+        "title": "Gestor de Canchas y Torneos para Complejo Deportivo",
+        "shortDescription": "Aplicación web en Flask para administrar reservas, clientes, pagos con Mercado Pago y torneos con generación automática de fixtures.",
+        "longDescription": [
+          "Este proyecto es una aplicación web full-stack desarrollada en Python con Flask, diseñada para la administración completa de un complejo de canchas deportivas.",
+          "/b ¿Qué hace el proyecto?",
+          "El sistema permite:",
+          "- Gestionar el registro de clientes y la reserva de canchas.",
+          "- Administrar torneos de forma modular, incluyendo la inscripción de equipos.",
+          "- Generar automáticamente los fixtures de los torneos utilizando un algoritmo Round-Robin, validando la disponibilidad de canchas y horarios.",
+          "- Procesar pagos integrando la API de Mercado Pago para generar códigos QR dinámicos y actualizar el estado de las reservas mediante webhooks.",
+          "- Generar reportes para analizar el rendimiento del negocio, ocupación de canchas y facturación.",
+          "/b Arquitectura del proyecto",
+          "El sistema sigue los principios de diseño SOLID y GRASP para asegurar escalabilidad y bajo acoplamiento. Está estructurado en capas bien definidas:",
+          "- Dominio (Models): Contiene la lógica de negocio y utiliza Value Objects para encapsular y validar datos (como fechas y montos).",
+          "- Persistencia (DAOs): Abstrae el acceso a una base de datos SQLite centralizando la comunicación mediante el patrón Repository.",
+          "- Aplicación (Services): Utiliza Blueprints de Flask como controladores para exponer una API RESTful que maneja los distintos endpoints (clientes, canchas, reservas, etc.).",
+          "Además, el frontend está construido de forma modular separando el JavaScript por responsabilidades (validaciones, renderizado de tablas, carga de datos y formularios)."
+        ]
+      },
+      "eco-park": {
+        "title": "EcoHarmony Park - Sistema de Inscripción",
+        "shortDescription": "Aplicación full-stack en Django y React para gestionar inscripciones a actividades de un parque, desarrollada resolviendo historias de usuario mediante pruebas automatizadas.",
+        "longDescription": [
+          "Este proyecto es una aplicación full-stack diseñada para resolver una Historia de Usuario específica: permitir a los visitantes inscribirse y reservar su lugar en las actividades de EcoHarmony Park.",
+          "/b ¿Qué hace el proyecto?",
+          "El sistema implementa los siguientes criterios de aceptación:",
+          "- Permite listar y seleccionar actividades como Tirolesa, Safari, Palestra y Jardinería, filtrando por disponibilidad, fecha y hora.",
+          "- Gestiona la inscripción para múltiples personas, requiriendo datos como nombre, DNI, edad y, si la actividad lo demanda, la talla de vestimenta.",
+          "- Valida estrictamente la disponibilidad de cupos en el horario seleccionado y exige la aceptación de los términos y condiciones.",
+          "/b Arquitectura y Tecnologías",
+          "- Backend: Desarrollado en Python con Django 5.2.3 y base de datos SQLite.",
+          "- Frontend: Construido con React (Vite) implementando un formulario con validaciones y un flujo de confirmación.",
+          "- Calidad de código: Se aplicaron reglas de estilo estrictas, utilizando PEP8 para Python y StandarJS para JavaScript.",
+          "/b Enfoque de Pruebas (TDD)",
+          "El desarrollo se guió por pruebas de usuario definidas en la Historia de Usuario. Se implementaron pruebas automatizadas con pytest mediante peticiones HTTP para validar escenarios como intentos de inscripción sin cupo, horarios inhabilitados, omisión de talles requeridos o rechazo de los términos y condiciones."
+        ]
+      },
+      "proyecto-quimera": {
+        "title": "Proyecto Quimera - Videojuego Unity 3D",
+        "shortDescription": "Survival horror interactivo en primera persona desarrollado en Unity con C#, destacando por la generación procedimental de laberintos mediante algoritmos de grafos (BFS/DFS).",
+        "longDescription": [
+          "Proyecto Quimera es un videojuego 3D desarrollado como trabajo integrador para la asignatura de 'Creatividad', enfocado en el diseño de experiencias de usuario (UX) inmersivas y la aplicación de algoritmos complejos en entornos virtuales.",
+          "/b ¿De qué trata el proyecto?",
+          "El jugador adopta la perspectiva en primera persona de un protagonista que debe infiltrarse en un complejo biogenético clandestino para rescatar a su mascota secuestrada. Para lograrlo, debe descifrar patrones de seguridad (puzzles para obtener llaves) mientras sobrevive y escapa de un depredador alterado genéticamente ('El Cuidador') que custodia la instalación.",
+          "/b Aspectos técnicos y algoritmos clave",
+          "- Generación Procedimental: La estructura del laboratorio se genera aleatoriamente como un laberinto de nodos. Para asegurar que los niveles tengan rutas viables y complejas, se utilizaron algoritmos de recorrido de grafos como BFS (Búsqueda en Anchura) y DFS (Búsqueda en Profundidad).",
+          "- Inteligencia Artificial (IA): El mismo sistema de grafos es reutilizado por el antagonista para calcular sus rutas de patrullaje y persecución en tiempo real dentro de la estructura dinámica del laberinto.",
+          "- Motor y Scripting: Desarrollado integralmente en el motor Unity, controlando las mecánicas de sigilo, interacciones con fricción, iluminación limitada (visión de túnel) y la lógica matemática general mediante scripts en C#.",
+          "/b Diseño de Experiencia (UX/UI)",
+          "El proyecto no tiene un HUD invasivo; la salud y el estado del jugador se comunican mediante narrativa incrustada (diegética) como la agitación de la respiración o el parpadeo de la visión. El desarrollo siguió un enfoque de 'Design Thinking', validando mediante prototipos (Greyboxing) la reacción emocional del usuario bajo estrés controlado.",
+          "Este proyecto sigue en desarrollo, por lo que aun no se encuentra disponible para descargar."
+        ]
+      },
       "emission-tracker": {
         "title": "Sistema de telemetría y análisis de emisiones de IA",
         "shortDescription": "Herramienta en Python que mide el consumo energético y las emisiones de CO₂ generadas por la ejecución de código generado con inteligencia artificial.",
@@ -40,6 +113,32 @@
           "- Interacción por consola con flujo controlado",
           "- Cálculo de impacto ambiental y compensación",
           "- Exportación de resultados a CSV"
+        ]
+      },
+      "vehicle-management": {
+        "title": "REST API para gestión de operaciones vehiculares",
+        "shortDescription": "Backend basado en microservicios para gestionar pruebas de manejo, geolocalización de vehículos y reportes operativos.",
+        "longDescription": [
+          "Este proyecto corresponde al Trabajo Práctico de una arquitectura basada en microservicios para gestionar pruebas de vehículos, registrar ubicaciones en tiempo real y generar reportes operativos.",
+          "/b ¿Qué hace el proyecto?",
+          "El sistema permite:",
+          "- Crear y finalizar pruebas de conducción para vehículos.",
+          "- Registrar posiciones de los vehículos durante una prueba.",
+          "- Validar si una posición se encuentra dentro del área permitida o en una zona restringida.",
+          "- Generar notificaciones cuando ocurre una incidencia.",
+          "- Consultar reportes de incidentes, kilómetros recorridos, pruebas por empleado o pruebas asociadas a un vehículo.",
+          "/b Arquitectura del proyecto",
+          "El Trabajo Práctico está compuesto por tres servicios principales:",
+          "- api-pruebas: contiene la lógica principal del negocio. Administra pruebas, posiciones y reportes.",
+          "- api_notificaciones: gestiona las notificaciones y alertas del sistema.",
+          "- api_gateway: actúa como puerta de entrada unificada para enrutar las peticiones a los demás servicios.",
+          "Además, se utiliza una base de datos SQLite ubicada en la carpeta data/agencia.db.",
+          "/b Cómo funciona",
+          "1. El cliente realiza una petición al gateway.",
+          "2. El gateway redirige la solicitud al microservicio correspondiente.",
+          "3. api-pruebas guarda la información de pruebas y posiciones.",
+          "4. Si una posición es considerada inválida, se envía una notificación a api_notificaciones.",
+          "5. Los reportes se obtienen consultando la información ya registrada."
         ]
       },
       "greenhouse-control-system": {

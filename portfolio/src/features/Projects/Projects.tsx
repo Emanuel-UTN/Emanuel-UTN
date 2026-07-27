@@ -5,6 +5,7 @@ import { Button } from '../../components/ui/Button';
 import { getTechBadge } from '../../data/skills';
 import { Badge } from '../../components/ui/Badge';
 import { SiGithub } from 'react-icons/si';
+import { FiExternalLink } from 'react-icons/fi';
 
 export const Projects = () => {
   const { t } = useTranslation();
@@ -33,7 +34,7 @@ export const Projects = () => {
           {projectsData.map((project) => (
             <div 
               key={project.id} 
-              className="card-container cursor-pointer flex flex-col"
+              className="card-container cursor-pointer flex flex-col group"
               onClick={() => toggleModal(project)}
             >
               <div className="relative h-48 overflow-hidden">
@@ -43,28 +44,89 @@ export const Projects = () => {
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
               </div>
+              
               <div className="p-6 flex flex-col flex-grow">
                 <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
                   {t(`projects.items.${project.id}.title`)}
                 </h3>
-                <p className="text-gray-600 dark:text-gray-400 mb-4 flex-grow">
+                
+                <p className="text-gray-600 dark:text-gray-400 mb-6 flex-grow">
                   {t(`projects.items.${project.id}.shortDescription`)}
                 </p>
-                <div className="flex flex-wrap gap-2 mt-auto">
-                  {project.tags.map(tag => {
-                    const config = getTechBadge(tag);
-                    return (
-                      <Badge key={tag} colorClass={config.colorClass} icon={config.icon}>
-                        {config.name}
-                      </Badge>
-                    );
-                  })}
+                
+                {/* CONTENEDOR INFERIOR EN COLUMNA */}
+                <div className="mt-auto flex flex-col gap-4">
+                  
+                  {/* Fila 1: Etiquetas (Tags) */}
+                  <div className="flex flex-wrap gap-2">
+                    {project.tags.map(tag => {
+                      const config = getTechBadge(tag);
+                      return (
+                        <Badge key={tag} colorClass={config.colorClass} icon={config.icon}>
+                          {config.name}
+                        </Badge>
+                      );
+                    })}
+                  </div>
+                  
+                  {/* Fila 2: Enlaces (Demo y GitHubs) - Alineados a la derecha */}
+                  <div className="flex items-center justify-end gap-3 -mr-2">
+                    
+                    {/* Link a la Demo o Itch.io */}
+                    {project.demoUrl && (
+                      <a 
+                        href={project.demoUrl} 
+                        target="_blank" 
+                        rel="noopener noreferrer" 
+                        className="text-gray-400 hover:text-blue-500 dark:hover:text-blue-400 transition-colors p-2"
+                        aria-label="Demo"
+                        title={t('projects.viewDemo')}
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        <FiExternalLink className="w-6 h-6" />
+                      </a>
+                    )}
+
+                    {/* Link a GitHub Clásico */}
+                    {project.githubUrl && (
+                      <a 
+                        href={project.githubUrl} 
+                        target="_blank" 
+                        rel="noopener noreferrer" 
+                        className="text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors p-2"
+                        aria-label="GitHub"
+                        title={t('projects.viewGithub')}
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        <SiGithub className="w-6 h-6" />
+                      </a>
+                    )}
+
+                    {/* Links a Múltiples Repos (Frontend y Backend) */}
+                    {project.githubUrls && project.githubUrls.map((repo, index) => (
+                      <a 
+                        key={index}
+                        href={repo.url} 
+                        target="_blank" 
+                        rel="noopener noreferrer" 
+                        className="flex items-center gap-1.5 text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors p-2"
+                        aria-label={`GitHub ${repo.name}`}
+                        title={repo.name}
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        <SiGithub className="w-5 h-5" />
+                        <span className="text-[10px] font-bold uppercase tracking-wider hidden sm:block">
+                          {repo.name}
+                        </span>
+                      </a>
+                    ))}
+                    
+                  </div>
                 </div>
               </div>
             </div>
           ))}
         </div>
-      </div>
 
       {/* Ventana Modal a Pantalla Completa */}
       {selectedProject && (
@@ -144,7 +206,7 @@ export const Projects = () => {
               {selectedProject.images.length > 1 && (
                 <div className="mt-12 mb-8">
                   <h4 className="text-xl font-bold text-gray-900 dark:text-white mb-6 border-b border-gray-200 dark:border-gray-800 pb-2">
-                    Galería del Proyecto
+                    {t('projects.imagesTitle')}
                   </h4>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {/* Iteramos omitiendo la primera imagen (la de portada) */}
@@ -178,8 +240,13 @@ export const Projects = () => {
                     GitHub
                   </Button>
                 )}
+                {selectedProject.githubUrls && selectedProject.githubUrls.map((repo, index) => (
+                  < Button key={index} title={repo.name} variant="secondary" href={repo.url} icon={<SiGithub/>}>
+                    {repo.name}
+                  </Button>
+                ))}
                 {selectedProject.demoUrl && (
-                  <Button variant='outline' href={selectedProject.demoUrl}>
+                  <Button variant='outline' href={selectedProject.demoUrl} icon={<FiExternalLink/>}>
                     Demo
                   </Button>
                 )}
@@ -212,6 +279,7 @@ export const Projects = () => {
           />
         </div>
       )}
+      </div>
     </section>
   );
 };

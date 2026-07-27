@@ -13,9 +13,10 @@
   "about": {
     "sectionTitle": "About Me",
     "bio": [
-      "Soy estudiante de Ingeniería en Sistemas radicado en Córdoba, Argentina. Me apasiona resolver problemas complejos a través del código y diseñar arquitecturas que sean tanto eficientes como escalables.",
-      "Mi enfoque principal está en el desarrollo de software y la ingeniería de sistemas, buscando siempre comprender el panorama completo de un proyecto: desde la lógica estructurada en el backend hasta la experiencia del usuario en el frontend.",
-      "Actualmente estoy en la búsqueda de una pasantía donde pueda aportar valor, enfrentar nuevos desafíos técnicos y dar el siguiente paso para conseguir mi título universitario."
+      "I am a final-year Information Systems Engineering student based in Córdoba, Argentina.",
+      "I am deeply passionate about solving complex problems through code. This drive led me to compete in the ICPC (International Collegiate Programming Contest), achieving 103rd place in the South America South Finals, which sharpened my algorithmic thinking and my ability to work as a team under pressure.",
+      "My focus spans the entire software development lifecycle: from designing scalable architectures using TDD methodologies and SOLID/GRASP principles, to implementing REST microservices, graph algorithms in Unity, and IoT automations.",
+      "I am currently looking for an internship where I can add value, face new technical challenges, and take the next step toward earning my university degree."
     ],
     "languagesTitle": "Languages",
     "languages": [
@@ -27,7 +28,79 @@
     "sectionTitle": "Featured Projects",
     "viewMore": "View more details",
     "close": "close",
+    "imagesTitle": "Project Gallery",
+    "viewGithub": "View Repository",
+    "viewDemo": "View Project",
     "items": {
+      "animes": {
+        "title": "Personal Anime Tracker",
+        "shortDescription": "Desktop application built with React and Express to manage anime lists, featuring an automated search engine for streaming platform links.",
+        "longDescription": [
+          "This personal project was born out of the need to keep an organized record of watched and to-watch animes, eliminating the tedious manual search for links across different websites.",
+          "/b What does the project do?",
+          "- Automated search: By entering an anime name, the backend searches popular platforms (like AnimeFLV and AnimeJL) and automatically extracts direct links to seasons, movies, or OVAs.",
+          "- State management: Organizes animes into interactive tabs ('To Watch', 'Watched', 'All Animes'), integrating an advanced search and filtering system.",
+          "- High customization: The system allows users to create, edit, or delete tags dynamically modify the rating scale, manually add new source websites, and toggle between Light and Dark modes.",
+          "/b Architecture and Technologies",
+          "The system is decoupled into two independent repositories, communicating via a REST API:",
+          "- Backend: Developed in Node.js with Express, handling business logic, data processing, and searching on external sites.",
+          "- Frontend: Built with React and Vite, using vanilla JavaScript to create a fast, highly aesthetic, and user-friendly graphical interface."
+        ]
+      },
+      "sports-complex": {
+        "title": "Field and Tournament Manager for Sports Complex",
+        "shortDescription": "Flask web application for managing reservations, clients, Mercado Pago payments, and tournaments with automatic fixture generation.",
+        "longDescription": [
+          "This project is a full-stack web application developed in Python using Flask, designed for the comprehesive management of a sports field complex.",
+          "/b What does the project do?",
+          "The system allows you to:",
+          "- Manage customer registration and field reservations.",
+          "- Manage tournaments in a modular way, including team registration.",
+          "- Automatically generate tournament fixtures using a Round-Robin algorithm, validating field and time slot availability.",
+          "- Process payments by integrating the Mercado Pago API to generate dynamic QR codes and update reservation statuses via webhooks.",
+          "- Generate reports to analyze business performance, field occupancy, and revenue.",
+          "/b Project architecture",
+          "The system follows SOLID and GRASP design principles to ensure scalability and low coupling. It is structured in well-defined layers:",
+          "- Domain (Models): Contains the business logic and uses Value OBjects to encapsulate and validate data (such as dates and amounts).",
+          "- Persistence (DAOs): Abstracts access to an SQLite database, centralizing communication via the Repository pattern.",
+          "- Application (Services): Uses Flask Blueprints as controllers to expose a RESTful API that handles the various endpoints (clients, fields, reservations, etc.).",
+          "Furthermore, the frontend is built in a modular fashion, separating JavaScript code based on responsibilities (validation, table rendering, data loading, and forms)."
+        ]
+      },
+      "eco-park": {
+        "title": "EcoHarmony Park - Registration System",
+        "shortDescription": "Full-stack Django and React application to manage park activity registrations, developed by solving user stories through automated testing.",
+        "longDescription": [
+          "This project is a full-stack application designed to solve a specific User Story: allowing visitors to register and reserve their spot in EcoHarmony Park activities.",
+          "/b What does the project do?",
+          "The system implements the following acceptance criteria:",
+          "- Allows listing and selecting activities such as Zipline, Safari, Climbing Wall, and Gardening, filtering by availability, date, and time.",
+          "- Manages multi-person registration, requiring data such as name, DNI, age, and, if the activity demands it, clothing size.",
+          "- Strictly validates capacity availability for the selected time slot and requires the acceptance of terms and conditions.",
+          "/b Architecture and Technologies",
+          "- Backend: Developed in Python using Django 5.2.3 and an SQLite database.",
+          "- Frontend: Built with React (Vite), implementing a form with validations and a confirmation flow.",
+          "- Code Quality: Strict style rules were applied, using PEP8 for Python and StandarJS for JavaScript.",
+          "/b Testing Approach (TDD)",
+          "Development was guided by user tests defined in the User Story. Automated tests were implemented using pytest via HTTP requests to validate scenarios such as registration attempts without available capacity, closed hours, omission of required clothing sizes, or failure to accept terms and conditions."
+        ]
+      },
+      "proyecto-quimera": {
+        "title": "Proyecto Quimera - Unity 3D Video Game",
+        "shortDescription": "First-person interactive survival horror developed in Unity with C#, featuring procedural maze generation using graph algorithms (BFS/DFS).",
+        "longDescription": [
+          "Proyecto Quimera is a 3D video game developed as a capstone project for the 'Creativity' course, focusing on immersive User Experience (UX) design and the application of complex algorithms in virtual environments.",
+          "/b What is the project about?",
+          "The player takes on the first-person perspective of a protagonist who must infiltrate a clandestine biogenetic complex to rescue their kidnapped pet. To succeed, they must decipher security patterns (key-collecting puzzles) while surviving and evading a genetically altered predator ('The Caretaker') guarding the facility.",
+          "/b Technical aspects and key algorithms",
+          "- Procedural Generation: The laboratory's structure is randomly generated as a node-based maze. To ensure viable and complex routes, graph traversal algorithms such as BFS (Breadth-First Search) and DFS (Depth-First Search) were implemented.",
+          "- Artificial Intelligence (AI): The antagonist reuses the same graph system to calculate its patrol and pursuit paths in real-time within the dynamic maze structure.",
+          "- Engine and Scripting: Developed entirely in the Unity engine, controlling stealth mechanics, friction-based interactions, limited lighting (tunnel vision), and the overall mathematical logic using C# scripts.",
+          "/b Experience Design (UX/UI)",
+          "The project features a non-invasive HUD; player health and status are communicated through embedded (diegetic) narrative cues such as heavy breathing or vision flickering. Development followed a 'Design Thinking' approach, using prototypes (Greyboxing) to validate the user's emotional reaction under controlled stress.",
+          "This project still under develop, so it is not yet available for download."
+        ]
+      },
       "emission-tracker": {
         "title": "AI telemetry and emissions analysis system",
         "shortDescription": "Python tool that measures energy consumption and CO₂ emissions generated by the execution of code generated with artificial intelligence.",
@@ -40,6 +113,32 @@
           "- Console interaction with controlled flow",
           "- Environmental impact calculation and compensation",
           "- Exporting results to CSV"
+        ]
+      },
+      "vehicle-management": {
+        "title": "REST API for Vehicle Operations Management",
+        "shortDescription": "Microservices-based backend for managing road tests, vehicle geolocation, and operational reports.",
+        "longDescription": [
+          "This project corresponds to the practical work of a microservices-based architecture for managing vehicle tests, recording real-time locations, and generating operational reports.",
+          "/b What does the project do?",
+          "The system allows you to:",
+          "- Create and finish vehicle driving tests.",
+          "- Register vehicle positions during a test.",
+          "- Validate whether a position is within the allowed area or a restricted zone.",
+          "- Generate notifications when an incident occurs.",
+          "- Consult reports for incidents, kilometers traveled, tests by employee, or tests associated with a vehicle.",
+          "/b Project architecture",
+          "The practical work is composed of three main services:",
+          "- api-pruebas: contains the main business logic. It manages tests, positions, and reports.",
+          "- api_notificaciones: handles notifications and alerts.",
+          "- api_gateway: acts as a unified entry point to route requests to the other services.",
+          "In addition, an SQLite database is used, located in the data/agencia.db folder.",
+          "/b How it works",
+          "1. The client sends a request to the gateway.",
+          "2. The gateway redirects the request to the corresponding microservice.",
+          "3. api-pruebas stores the information about tests and positions.",
+          "4. If a position is considered invalid, a notification is sent to api_notificaciones.",
+          "5. Reports are obtained by consulting the stored information."
         ]
       },
       "greenhouse-control-system": {
