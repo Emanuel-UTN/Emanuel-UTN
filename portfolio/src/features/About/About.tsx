@@ -4,7 +4,9 @@ import { getTechBadge, skillsData } from '../../data/skills';
 import { Badge } from '../../components/ui/Badge';
 
 export const About = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+
+  const cvPath = `/cv/cv-${i18n.language}.pdf`;
 
   const getLanguageFlag = (langName: string) => {
     const lowerLang = langName.toLowerCase();
@@ -84,7 +86,7 @@ export const About = () => {
             <div className="pt-6">
               <Button 
                 variant="primary" 
-                href="/cv/cv-emanuel.pdf" 
+                href={cvPath} 
                 icon={
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
                 }
